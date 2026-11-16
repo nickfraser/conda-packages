@@ -1,0 +1,37 @@
+{% set name = "tex-lint" %}
+{% set version = "0.1.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://github.com/nickfraser/tex-lint/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: 431e7d1b962562e84feee01bb4b71c8241fb8d44866a15df9cbda14732a5a7aa
+
+build:
+  number: 0
+
+# Runtime tools are supplied by the user; tex-lint --doctor diagnoses them.
+test:
+  requires:
+    - perl >=5.32
+  commands:
+    - test -x "${PREFIX}/bin/tex-lint"
+    - tex-lint --version
+    - tex-lint --help
+    - test -f "${PREFIX}/share/tex-lint/libexec/tex-lint-worker.pl"
+    - for module in Backend Config Doctor LatexIndentAdapter Protection SentenceWrap; do test -f "${PREFIX}/share/tex-lint/lib/TexLint/${module}.pm" || exit 1; done
+    - |
+      status=0
+      output=$(tex-lint --doctor --latexindent "${PREFIX}/tex-lint-missing-backend") || status=$?
+      test "$status" -eq 2
+      printf '%s\n' "$output" | grep 'OK   Perl:'
+      printf '%s\n' "$output" | grep 'FAIL latexindent:'
+      printf '%s\n' "$output" | grep 'Dependency checks failed.'
+
+about:
+  home: https://github.com/nickfraser/tex-lint
+  summary: Semantic source wrapping for LaTeX using latexindent
+  license: LicenseRef-Unknown
+  dev_url: https://github.com/nickfraser/tex-lint

@@ -145,6 +145,7 @@ After installation, run a quick smoke test for the package you built when approp
 - `herdr`: Terminal workspace manager for AI coding agents; current recipe builds from source with Rust and Zig
 - `chawan`: Text-mode web browser; current package includes `cha` and the required runtime helper tree, but omits `mancha` and man pages for now
 - `screen`: GNU Screen terminal multiplexer; current package installs the runtime binary and encoding data, but omits man and info docs
+- `tex-lint`: Semantic source wrapping for LaTeX using `latexindent`; runtime dependencies are user-managed
 - `tuxedo`: Fast, keyboard-driven terminal UI for `todo.txt`
 - `tuxedo-hooks`: Keyboard-driven terminal UI and CLI for `todo.txt` with post-mutation hooks
 
@@ -154,6 +155,7 @@ After installation, run a quick smoke test for the package you built when approp
 - These recipes are intended to be small and pragmatic.
 - `herdr` currently builds from source, but the recipe does not yet vendor Cargo crates or the Zig dependency cache used by `libghostty-vt`, so network access is still required during build.
 - Runtime integration for some packages may still depend on tools outside conda. For example, `git-credential-gopass` still requires a working `gopass` setup.
+- `tex-lint` declares no runtime dependencies and uses `perl` from `PATH`. After installation, run `tex-lint --doctor` to check Perl (5.32 or newer), the `latexindent` Perl-script distribution, and its Perl modules. Select a backend explicitly with `tex-lint --doctor --latexindent /path/to/latexindent.pl` if needed.
 - `screen` currently builds and passes detached-session smoke tests without packaging setuid installation bits.
 - `screen` intentionally skips upstream doc installation, so `man screen` and `info screen` are not provided by this package.
 - Native Linux builds target conda-forge's GLIBC 2.17 baseline through `conda_build_config.yaml` and `{{ stdlib('c') }}`. Repackaged binaries declare their inspected minimum GLIBC version explicitly. Verify both the package metadata and ELF symbol versions after a build.
