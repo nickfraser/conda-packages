@@ -66,6 +66,9 @@ conda-build -c conda-forge -m conda_build_config.yaml recipes/ctop
 conda-build -c conda-forge -m conda_build_config.yaml recipes/disktui
 conda-build -c conda-forge -m conda_build_config.yaml recipes/git-credential-gopass
 conda-build -c conda-forge -m conda_build_config.yaml recipes/herdr
+conda-build -c conda-forge -m conda_build_config.yaml recipes/nix
+conda-build --override-channels -c "file://$PWD/build" -c conda-forge \
+  -m conda_build_config.yaml --output-folder build recipes/nix-home-bootstrap
 conda-build -c conda-forge -m conda_build_config.yaml recipes/screen
 conda-build -c conda-forge -m conda_build_config.yaml recipes/tuxedo
 conda-build -c conda-forge -m conda_build_config.yaml recipes/tuxedo-hooks
@@ -144,6 +147,8 @@ After installation, run a quick smoke test for the package you built when approp
 - `git-credential-gopass`: Git credential helper backed by `gopass`
 - `herdr`: Terminal workspace manager for AI coding agents; current recipe builds from source with Rust and Zig
 - `chawan`: Text-mode web browser; current package includes `cha` and the required runtime helper tree, but omits `mancha` and man pages for now
+- `nix`: Static Nix 2.36.1 release binary with the standard command-name aliases, for `linux-64`
+- `nix-home-bootstrap`: Meta-package pinning Nix and the helper tools used by `nix-home` helper releases
 - `screen`: GNU Screen terminal multiplexer; current package installs the runtime binary and encoding data, but omits man and info docs
 - `tex-lint`: Semantic source wrapping for LaTeX using `latexindent`; runtime dependencies are user-managed
 - `tuxedo`: Fast, keyboard-driven terminal UI for `todo.txt`
