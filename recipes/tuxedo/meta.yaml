@@ -1,5 +1,5 @@
 {% set name = "tuxedo" %}
-{% set version = "2026.6.2" %}
+{% set version = "2026.12.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,23 +7,35 @@ package:
 
 source:
   url: https://github.com/webstonehq/tuxedo/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: e5c03b7948c7a968ef15bec48fb02a0ce13ac5dbf9ea263ce30a6abdc579a81f
+  sha256: 02ee9e98673432c7bb1b8b1132f06f34f29f909c4a627c5d9449759d7ea13526
 
 build:
   number: 0
 
 requirements:
   build:
+    - {{ stdlib('c') }}
     - {{ compiler('c') }}
-    - rust >=1.85
+    - {{ compiler('rust') }}
 
 test:
   commands:
-    - TUXEDO_NO_UPDATE_CHECK=1 tuxedo --version
-    - TUXEDO_NO_UPDATE_CHECK=1 tuxedo --help
-    - rm -f tuxedo-test.txt
-    - TUXEDO_NO_UPDATE_CHECK=1 TODO_FILE="${PWD}/tuxedo-test.txt" tuxedo add "Buy milk +home @errands"
-    - TUXEDO_NO_UPDATE_CHECK=1 TODO_FILE="${PWD}/tuxedo-test.txt" tuxedo ls | grep "Buy milk"
+    - |
+      export TUXEDO_NO_UPDATE_CHECK=1
+      TUXEDO_TEST_ROOT="$(mktemp -d)"
+      trap 'rm -rf -- "${TUXEDO_TEST_ROOT}"' EXIT
+      export HOME="${TUXEDO_TEST_ROOT}/home"
+      export XDG_CONFIG_HOME="${HOME}/.config"
+      export TODO_FILE="${TUXEDO_TEST_ROOT}/todo.txt"
+      mkdir -p "${HOME}" "${XDG_CONFIG_HOME}" "${TUXEDO_TEST_ROOT}/work"
+      unset TODO_DIR
+      cd "${TUXEDO_TEST_ROOT}/work"
+      test ! -e todo.txt
+      test ! -e "${TODO_FILE}"
+      tuxedo --version
+      tuxedo --help
+      tuxedo add "Buy milk +home @errands"
+      tuxedo ls | grep "Buy milk"
 
 about:
   home: https://github.com/webstonehq/tuxedo

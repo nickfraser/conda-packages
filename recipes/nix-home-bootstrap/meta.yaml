@@ -1,0 +1,39 @@
+{% set name = "nix-home-bootstrap" %}
+{% set version = "2.36.1" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  run:
+    - nix ==2.36.1=0
+    - bash ==5.2.37=h4be8908_0
+    - coreutils ==9.5=hd590300_0
+    - sed ==4.10=h19d0853_0
+    - grep ==3.12=hbe4e646_1
+    - findutils ==4.10.0=h86094a7_1
+    - diffutils ==3.12=h73b1eb8_0
+    - jq ==1.8.1=h73b1eb8_0
+    - gettext ==0.25.1=h3f43e3d_1
+    - ncurses ==6.6=hdb14827_0
+    - tar ==1.35=h3b78370_0
+    - gzip ==1.14=hb9d3cd8_0
+    - util-linux ==2.40.2=py313h8dd2213_1
+
+test:
+  commands:
+    - test -f "${PREFIX}/share/nix-home-bootstrap/README"
+    - nix --version | grep -F "nix (Nix) 2.36.1"
+    - bash --version | grep -F "5.2.37"
+    - jq --version
+    - flock --version
+
+about:
+  home: https://github.com/nickfraser/conda-packages
+  summary: Pinned Nix and helper tools for nix-home releases
+  license: MIT
