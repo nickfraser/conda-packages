@@ -1,5 +1,5 @@
 {% set name = "screen" %}
-{% set version = "5.0.2" %}
+{% set version = "5.0.4" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://ftp.gnu.org/gnu/screen/screen-{{ version }}.tar.gz
-  sha256: ca9a2c7e240919bc7ac12124593ae4529bb4eb5f7349d8857829b7e3f0b3b332
+  sha256: 8abd465f20e7f5e0eb506557bfdb8f9dea411667a34403aad20b6391c718aa21
 
 build:
   number: 0
@@ -25,7 +25,7 @@ requirements:
 
 test:
   commands:
-    - screen -v | grep 'Screen version 5.0.2'
+    - screen -v | grep 'Screen version {{ version }}'
     - test -d ${PREFIX}/share/screen/utf8encodings
 
 about:
