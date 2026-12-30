@@ -1,4 +1,4 @@
-{% set name = "nix-home-bootstrap" %}
+{% set name = "dwell-bootstrap" %}
 {% set version = "2.36.1" %}
 
 package:
@@ -27,7 +27,7 @@ requirements:
 
 test:
   commands:
-    - test -f "${PREFIX}/share/nix-home-bootstrap/README"
+    - test -f "${PREFIX}/share/dwell-bootstrap/README"
     - nix --version | grep -F "nix (Nix) 2.36.1"
     - bash --version | grep -F "5.2.37"
     - jq --version
@@ -35,5 +35,5 @@ test:
 
 about:
   home: https://github.com/nickfraser/conda-packages
-  summary: Pinned Nix and helper tools for nix-home releases
+  summary: Pinned Nix and helper tools for dwell releases
   license: MIT
